@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:black;
+    color: white;
+}
+
+/* Navigation bar */
+
+.navbar {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #222;
+}
+
+.logo {
+    color: orange;
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover,
+nav a.active {
+    color: orange
+    ;
+}
+
+/* Home Page */
+
+.hero {
+    min-height: calc(100vh - 85px);
+    padding: 40px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content > p:first-child {
+    color: orange;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 4.5vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: orange;
+}
+
+.description {
+    color: whitesmoke;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: orange;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background:orange;
+}
+
+.hero-image {
+    flex: 1.3;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 650px;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 35px 20px;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+}
