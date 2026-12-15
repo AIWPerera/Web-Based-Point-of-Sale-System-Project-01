@@ -223,9 +223,11 @@ function removeFromCart(productId) {
 }
 
 
-// Calculate Subtotal, Discount, Tax and Total
+// Calculate Subtotal, Discount, Delivery Fee and Total
 
 function calculateTotal() {
+
+    // Calculate Subtotal
 
     let subtotal = 0;
 
@@ -235,19 +237,51 @@ function calculateTotal() {
 
     });
 
-    let discount = 0;
 
-    let tax = (subtotal - discount) * 8 / 100;
+    // Get Discount Percentage
 
-    let total = subtotal - discount + tax;
+    let discountPercentage = Number(
+        document.getElementById("discountPercentage").value
+    );
 
-    document.getElementById("subtotal").innerHTML = subtotal.toFixed(2);
 
-    document.getElementById("discount").innerHTML = discount.toFixed(2);
+    // Validate Discount Percentage
 
-    document.getElementById("tax").innerHTML = tax.toFixed(2);
+    if (discountPercentage < 0 || discountPercentage > 100) {
 
-    document.getElementById("total").innerHTML = total.toFixed(2);
+        discountPercentage = 0;
+
+    }
+
+
+    // Calculate Discount Amount
+
+    let discount = subtotal * discountPercentage / 100;
+
+
+    // Delivery Fee
+
+    let deliveryFee = 400;
+
+
+    // Calculate Final Total
+
+    let total = subtotal - discount + deliveryFee;
+
+
+    // Display Results
+
+    document.getElementById("subtotal").innerHTML =
+        subtotal.toFixed(2);
+
+    document.getElementById("discount").innerHTML =
+        discount.toFixed(2);
+
+    document.getElementById("deliveryFee").innerHTML =
+        deliveryFee.toFixed(2);
+
+    document.getElementById("total").innerHTML =
+        total.toFixed(2);
 
 }
 
@@ -258,7 +292,95 @@ function clearCart() {
 
     cartList = [];
 
+    document.getElementById("discountPercentage").value = 0;
+
     displayCart();
+
+}
+
+
+// Generate Order Receipt
+
+function generateReceipt() {
+
+    let receiptItems = document.getElementById("receiptItems");
+
+    let body = "";
+
+    let subtotal = 0;
+
+
+    // Display Ordered Products
+
+    cartList.forEach(product => {
+
+        let itemTotal = product.price * product.quantity;
+
+        subtotal += itemTotal;
+
+        body += `
+            <p>
+                ${product.name} -
+                ${product.quantity} x Rs. ${product.price}
+                = Rs. ${itemTotal.toFixed(2)}
+            </p>
+        `;
+
+    });
+
+
+    receiptItems.innerHTML = body;
+
+
+    // Calculate Discount
+
+    let discountPercentage = Number(
+        document.getElementById("discountPercentage").value
+    );
+
+    if (discountPercentage < 0 || discountPercentage > 100) {
+
+        discountPercentage = 0;
+
+    }
+
+    let discount = subtotal * discountPercentage / 100;
+
+
+    // Delivery Fee
+
+    let deliveryFee = 400;
+
+
+    // Calculate Final Total
+
+    let total = subtotal - discount + deliveryFee;
+
+
+    // Display Receipt Date
+
+    document.getElementById("receiptDate").innerHTML =
+        "Date: " + new Date().toLocaleString();
+
+
+    // Display Receipt Amounts
+
+    document.getElementById("receiptSubtotal").innerHTML =
+        subtotal.toFixed(2);
+
+    document.getElementById("receiptDiscount").innerHTML =
+        discount.toFixed(2);
+
+    document.getElementById("receiptDelivery").innerHTML =
+        deliveryFee.toFixed(2);
+
+    document.getElementById("receiptTotal").innerHTML =
+        total.toFixed(2);
+
+
+    // Show Receipt
+
+    document.getElementById("receiptSection").style.display = "block";
 
 }
 
@@ -272,6 +394,8 @@ function placeOrder() {
         alert("Your cart is empty!");
 
     } else {
+
+        generateReceipt();
 
         alert("Order placed successfully!");
 
