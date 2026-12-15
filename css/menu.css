@@ -1,89 +1,98 @@
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: Arial, sans-serif;
     background: #080808;
     color: white;
 }
 
+
 /* Navigation Bar */
 
-.navbar {
+.pos-navbar {
+    width: 100%;
     height: 85px;
     padding: 0 7%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     background: #151515;
     border-bottom: 1px solid #292929;
 }
 
-.logo {
-    color: white;
-    font-size: 27px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #ff5722;
-}
-
-nav {
+.pos-navbar .pos-nav {
+    width: auto;
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
     gap: 35px;
+    margin-left: auto;
 }
 
-nav a {
+.pos-navbar .pos-nav a {
+    display: inline-block;
     color: #dddddd;
     text-decoration: none;
+    font-family: Arial, sans-serif;
     font-size: 16px;
+    font-weight: normal;
+    padding: 0;
+    background: transparent;
+    border: none;
     transition: 0.3s;
 }
-
-nav a:hover,
-nav a.active {
+.pos-navbar .pos-nav a:hover,
+.pos-navbar .pos-nav a.active {
     color: #ff5722;
 }
 
-/* Menu Container */
+@media (max-width: 700px) {
+    .pos-navbar {
+        height: auto;
+        padding: 20px;
+        justify-content: center;
+    }
+    .pos-navbar .pos-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
 
+}
+
+
+/* Menu Container */
 .menu-container {
     padding: 50px 7%;
 }
 
-/* Menu Heading */
 
+/* Menu Heading */
 .menu-heading {
     text-align: center;
     margin-bottom: 35px;
 }
-
 .menu-heading p:first-child {
     color: #ff5722;
     letter-spacing: 3px;
     font-weight: bold;
 }
-
 .menu-heading h1 {
     font-size: 40px;
     margin: 15px 0;
 }
-
 .menu-heading h1 span {
     color: #ff5722;
 }
-
 .menu-heading p:last-child {
     color: #bbbbbb;
 }
 
-/* Category Buttons */
 
+/* Category Buttons */
 .category-buttons {
     display: flex;
     justify-content: center;
@@ -91,7 +100,6 @@ nav a.active {
     margin-bottom: 40px;
     flex-wrap: wrap;
 }
-
 .category-btn {
     background: #222222;
     color: white;
@@ -101,15 +109,14 @@ nav a.active {
     cursor: pointer;
     transition: 0.3s;
 }
-
 .category-btn:hover,
 .category-btn.active {
     background: #ff5722;
     border-color: #ff5722;
 }
 
-/* Product Cards */
 
+/* Product Cards */
 .product-card {
     background: #171717;
     border: 1px solid #333333;
@@ -118,32 +125,26 @@ nav a.active {
     height: 100%;
     transition: 0.3s;
 }
-
 .product-card:hover {
     transform: translateY(-5px);
     border-color: #ff5722;
 }
-
 .product-card img {
     width: 100%;
     height: 230px;
     object-fit: cover;
 }
-
 .product-info {
     padding: 20px;
 }
-
 .product-info h5 {
     color: white;
     font-size: 20px;
     margin-bottom: 10px;
 }
-
 .product-info p {
     color: #bbbbbb;
 }
-
 .product-price {
     color: #ff5722;
     font-size: 20px;
@@ -151,8 +152,8 @@ nav a.active {
     margin: 12px 0;
 }
 
-/* Add to Cart Button */
 
+/* Add to Cart Button */
 .add-btn {
     width: 100%;
     padding: 11px;
@@ -163,32 +164,27 @@ nav a.active {
     cursor: pointer;
     transition: 0.3s;
 }
-
 .add-btn:hover {
     background: #e64a19;
 }
 
+
 /* Responsive Design */
-
 @media (max-width: 700px) {
-
     .navbar {
         height: auto;
         padding: 20px;
         flex-direction: column;
         gap: 20px;
     }
-
     nav {
         gap: 18px;
         flex-wrap: wrap;
         justify-content: center;
     }
-
     .menu-container {
         padding: 35px 20px;
     }
-
     .menu-heading h1 {
         font-size: 30px;
     }
