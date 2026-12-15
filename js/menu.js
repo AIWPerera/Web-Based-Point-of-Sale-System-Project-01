@@ -161,6 +161,8 @@ function displayCart() {
 
     cartContainer.innerHTML = body;
 
+    calculateTotal();
+
 }
 
 
@@ -217,5 +219,64 @@ function removeFromCart(productId) {
     });
 
     displayCart();
+
+}
+
+
+// Calculate Subtotal, Discount, Tax and Total
+
+function calculateTotal() {
+
+    let subtotal = 0;
+
+    cartList.forEach(product => {
+
+        subtotal += product.price * product.quantity;
+
+    });
+
+    let discount = 0;
+
+    let tax = (subtotal - discount) * 8 / 100;
+
+    let total = subtotal - discount + tax;
+
+    document.getElementById("subtotal").innerHTML = subtotal.toFixed(2);
+
+    document.getElementById("discount").innerHTML = discount.toFixed(2);
+
+    document.getElementById("tax").innerHTML = tax.toFixed(2);
+
+    document.getElementById("total").innerHTML = total.toFixed(2);
+
+}
+
+
+// Clear Cart
+
+function clearCart() {
+
+    cartList = [];
+
+    displayCart();
+
+}
+
+
+// Place Order
+
+function placeOrder() {
+
+    if (cartList.length === 0) {
+
+        alert("Your cart is empty!");
+
+    } else {
+
+        alert("Order placed successfully!");
+
+        clearCart();
+
+    }
 
 }
