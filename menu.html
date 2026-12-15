@@ -56,14 +56,62 @@
         </div>
 
 
-       
-
-
         <!-- Product Cards -->
 
         <div class="row g-4" id="productContainer">
 
         </div>
+
+
+        <!-- Current Order Section -->
+
+        <section class="current-order">
+
+            <h2>Current Order</h2>
+
+            <div id="cartContainer">
+
+                <p>Your cart is empty.</p>
+
+            </div>
+
+            <!-- Cart Summary -->
+
+            <div class="cart-summary">
+
+                <p>
+                    Subtotal: Rs.
+                    <span id="subtotal">0</span>
+                </p>
+
+                <p>
+                    Discount: Rs.
+                    <span id="discount">0</span>
+                </p>
+
+                <p>
+                    Tax (8%): Rs.
+                    <span id="tax">0</span>
+                </p>
+
+                <h3>
+                    Total: Rs.
+                    <span id="total">0</span>
+                </h3>
+
+            </div>
+
+            <!-- Cart Buttons -->
+
+            <button class="clear-btn" onclick="clearCart()">
+                Clear Cart
+            </button>
+
+            <button class="place-order-btn" onclick="placeOrder()">
+                Place Order
+            </button>
+
+        </section>
 
     </main>
 

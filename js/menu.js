@@ -1,6 +1,8 @@
 
 let productList = [];
 
+let cartList = [];
+
 
 // Load Products from JSON File
 
@@ -16,7 +18,7 @@ fetch("products.json")
     .catch(error => {
 
         document.getElementById("productContainer").innerHTML =
-            "<p>Unable to load products. Please check products.json file.</p>";
+            "<p>Unable to load products.</p>";
 
         console.log(error);
 
@@ -31,41 +33,124 @@ function displayProducts(products) {
 
     let body = "";
 
-    if (products.length === 0) {
+    products.forEach(product => {
 
-        body = "<p>No products found.</p>";
+        body += `
+            <div class="col-lg-3 col-md-6 col-sm-6">
+
+                <div class="product-card">
+
+                    <img src="${product.image}" alt="${product.name}">
+
+                    <div class="product-info">
+
+                        <h5>${product.name}</h5>
+
+                        <p>${product.category}</p>
+
+                        <h4 class="product-price">
+                            Rs. ${product.price}
+                        </h4>
+
+                        <button class="add-btn"
+                            onclick="addToCart(${product.id})">
+
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    productContainer.innerHTML = body;
+
+}
+
+
+// Add Product to Cart
+
+function addToCart(productId) {
+
+    let selectedProduct = productList.find(function(product) {
+
+        return product.id === productId;
+
+    });
+
+    let existingProduct = cartList.find(function(product) {
+
+        return product.id === productId;
+
+    });
+
+    if (existingProduct) {
+
+        existingProduct.quantity++;
 
     } else {
 
-        products.forEach(product => {
+        cartList.push({
+
+            id: selectedProduct.id,
+            name: selectedProduct.name,
+            price: selectedProduct.price,
+            quantity: 1
+
+        });
+
+    }
+
+    displayCart();
+
+}
+
+
+// Display Cart
+
+function displayCart() {
+
+    let cartContainer = document.getElementById("cartContainer");
+
+    let body = "";
+
+    if (cartList.length === 0) {
+
+        body = "<p>Your cart is empty.</p>";
+
+    } else {
+
+        cartList.forEach(product => {
 
             body += `
-                <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="cart-item">
 
-                    <div class="product-card">
+                    <h5>${product.name}</h5>
 
-                        <img src="${product.image}" alt="${product.name}">
+                    <p>Price: Rs. ${product.price}</p>
 
-                        <div class="product-info">
+                    <button onclick="decreaseQuantity(${product.id})">
+                        -
+                    </button>
 
-                            <h5>${product.name}</h5>
+                    <span>${product.quantity}</span>
 
-                            <p>${product.category}</p>
+                    <button onclick="increaseQuantity(${product.id})">
+                        +
+                    </button>
 
-                            <h4 class="product-price">
-                                Rs. ${product.price}
-                            </h4>
+                    <p>
+                        Total: Rs. ${product.price * product.quantity}
+                    </p>
 
-                            <button class="add-btn"
-                                onclick="addToCart('${product.name}')">
-
-                                Add to Cart
-
-                            </button>
-
-                        </div>
-
-                    </div>
+                    <button onclick="removeFromCart(${product.id})">
+                        Remove
+                    </button>
 
                 </div>
             `;
@@ -74,55 +159,63 @@ function displayProducts(products) {
 
     }
 
-    productContainer.innerHTML = body;
+    cartContainer.innerHTML = body;
 
 }
 
 
-// Filter Products by Category
+// Increase Quantity
 
-function filterProducts(category, button) {
+function increaseQuantity(productId) {
 
-    let filteredProducts;
+    let selectedProduct = cartList.find(function(product) {
 
-    if (category === "All") {
+        return product.id === productId;
 
-        filteredProducts = productList;
+    });
+
+    selectedProduct.quantity++;
+
+    displayCart();
+
+}
+
+
+// Decrease Quantity
+
+function decreaseQuantity(productId) {
+
+    let selectedProduct = cartList.find(function(product) {
+
+        return product.id === productId;
+
+    });
+
+    selectedProduct.quantity--;
+
+    if (selectedProduct.quantity === 0) {
+
+        removeFromCart(productId);
 
     } else {
 
-        filteredProducts = productList.filter(function(product) {
-
-            return product.category === category;
-
-        });
+        displayCart();
 
     }
-
-    displayProducts(filteredProducts);
-
-
-    // Remove Active Class from All Buttons
-
-    let buttons = document.getElementsByClassName("category-btn");
-
-    for (let i = 0; i < buttons.length; i++) {
-
-        buttons[i].classList.remove("active");
-
-    }
-
-    // Add Active Class to Selected Button
-
-    button.classList.add("active");
 
 }
 
 
-// Add to Cart
+// Remove Product from Cart
 
-function addToCart(productName) {
+function removeFromCart(productId) {
 
-    alert(productName + " added to cart!");
+    cartList = cartList.filter(function(product) {
+
+        return product.id !== productId;
+
+    });
+
+    displayCart();
 
 }
