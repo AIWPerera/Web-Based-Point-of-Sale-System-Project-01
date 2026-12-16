@@ -423,3 +423,70 @@ body {
     }
 
 }
+
+
+
+
+/* Products Management Page */
+
+.products-page {
+    padding: 40px 7%;
+}
+
+.products-page h1 {
+    color: #ff5722;
+    margin-bottom: 10px;
+}
+
+.products-page > p {
+    color: #aaaaaa;
+    margin-bottom: 30px;
+}
+
+.product-form {
+    max-width: 600px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.product-form h2 {
+    color: #ff5722;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cccccc;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background: #222222;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 5px;
+}
+
+.add-product-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-product-btn:hover {
+    background: #e64a19;
+}
