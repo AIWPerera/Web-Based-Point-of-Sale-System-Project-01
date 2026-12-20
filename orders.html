@@ -13,6 +13,7 @@
 
     <!-- Navigation Bar -->
     <nav class="navbar">
+
         <h2>GRILL<span>MASTER.</span></h2>
 
         <div class="nav-links">
@@ -21,6 +22,7 @@
             <a href="customers.html">Customers</a>
             <a href="orders.html" class="active">Orders</a>
         </div>
+
     </nav>
 
     <!-- Orders Section -->
@@ -30,28 +32,33 @@
             <h1>Orders</h1>
         </div>
 
-        <!-- Orders Table -->
-        <table class="orders-table">
+        <!-- Orders Table Wrapper -->
+        <div class="orders-table-wrapper">
 
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer</th>
-                    <th>Date</th>
-                    <th>Items</th>
-                    <th>Total (Rs.)</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+            <table class="orders-table">
 
-            <tbody id="ordersTableBody">
-            </tbody>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total (Rs.)</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-        </table>
+                <tbody id="ordersTableBody">
+                </tbody>
+
+            </table>
+
+        </div>
 
     </main>
 
+    <!-- JavaScript -->
     <script src="js/orders.js"></script>
 
 </body>
