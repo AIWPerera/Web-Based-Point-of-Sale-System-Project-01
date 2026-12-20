@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - GrillMaster POS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/customers.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>GrillMaster POS</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="customers.html" class="active">Customers</a>
+            <a href="orders.html">Orders</a>
+        </div>
+    </nav>
+
+    <main class="customers-container">
+
+        <div class="customers-header">
+            <h1>Customers</h1>
+            <button id="addCustomerBtn">+ Add Customer</button>
+        </div>
+
+        <table class="customers-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTableBody">
+            </tbody>
+        </table>
+
+
+       
+<!-- Add Customer Popup -->
+
+<div class="customer-modal" id="customerModal">
+
+    <div class="customer-modal-content">
+
+        <h2 id="modalTitle">Add Customer</h2>
+
+        <form id="customerForm">
+
+            <label>Full name</label>
+            <input type="text" id="customerName" required>
+
+            <label>Phone</label>
+            <input type="text" id="customerPhone" required>
+
+            <label>Email (optional)</label>
+            <input type="email" id="customerEmail">
+
+            <div class="modal-buttons">
+                <button type="submit" id="saveCustomerBtn">
+                    Add Customer
+                </button>
+
+                <button type="button" id="cancelCustomerBtn">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+        
+    </main>
+
+    <script src="js/customers.js"></script>
+
+</body>
+</html>

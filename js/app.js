@@ -332,3 +332,30 @@ document.getElementById("discountPercentage").addEventListener(
 
 // Initial Cart Display
 displayCart();
+
+
+
+
+// Load customers to Home Page dropdown
+function loadCustomerOptions() {
+
+    let customerSelect = document.getElementById("customerSelect");
+
+    let customers = JSON.parse(localStorage.getItem("grillCustomers")) || [];
+
+    customerSelect.innerHTML = `
+        <option value="Walk-in Customer">Walk-in Customer</option>
+    `;
+
+    customers.forEach(function(customer) {
+
+        customerSelect.innerHTML += `
+            <option value="${customer.name}">${customer.name}</option>
+        `;
+
+    });
+
+}
+
+// Load customer options when Home Page opens
+loadCustomerOptions();
