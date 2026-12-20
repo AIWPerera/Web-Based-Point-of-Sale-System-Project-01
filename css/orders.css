@@ -139,3 +139,110 @@ body {
 .orders-table td:nth-child(7) {
     width: 17%;
 }
+
+
+
+/* TABLET */
+@media screen and (max-width: 768px) {
+
+    /* NAVBAR */
+    .navbar {
+        height: auto;
+        min-height: 80px;
+        padding: 20px 4%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar h2 {
+        font-size: 28px;
+        margin: 0;
+    }
+
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    /* ORDERS CONTAINER */
+    .orders-container {
+        width: 92%;
+        padding: 25px 0;
+    }
+
+    .orders-header h1 {
+        font-size: 30px;
+    }
+
+    /* ORDERS TABLE */
+    .orders-table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        table-layout: auto;
+        white-space: nowrap;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+}
+
+
+/* MOBILE */
+@media screen and (max-width: 480px) {
+
+    /* NAVBAR */
+    .navbar {
+        padding: 18px 12px;
+        gap: 15px;
+    }
+
+    .navbar h2 {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    /* ORDERS CONTAINER */
+    .orders-container {
+        width: 92%;
+        padding: 20px 0;
+    }
+
+    .orders-header {
+        margin-bottom: 20px;
+    }
+
+    .orders-header h1 {
+        font-size: 28px;
+        margin: 0;
+    }
+
+    /* ORDERS TABLE */
+    .orders-table {
+        min-width: 750px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+}
