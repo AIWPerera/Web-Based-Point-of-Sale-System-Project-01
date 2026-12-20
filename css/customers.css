@@ -233,3 +233,127 @@ body {
     background-color: #565e64;
 }
 
+
+/* =================================
+   RESPONSIVE DESIGN
+   ================================= */
+
+/* TABLET */
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        min-height: 80px;
+        padding: 20px 4%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar h2 {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    .customers-container {
+        padding: 25px 4%;
+    }
+
+    .customers-header h1 {
+        font-size: 30px;
+    }
+
+    #addCustomerBtn {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+
+    .customers-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .customers-table th,
+    .customers-table td {
+        padding: 15px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* MOBILE */
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 12px;
+    }
+
+    .navbar h2 {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .customers-container {
+        padding: 20px 12px;
+    }
+
+    .customers-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .customers-header h1 {
+        font-size: 28px;
+        margin: 0;
+    }
+
+    #addCustomerBtn {
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+
+    .customers-table th,
+    .customers-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .customer-modal-content {
+        width: 95%;
+        max-width: 95%;
+        padding: 20px;
+    }
+
+    .customer-modal-content h2 {
+        font-size: 23px;
+    }
+
+    .modal-buttons {
+        gap: 10px;
+    }
+
+    .modal-buttons button {
+        padding: 11px 15px;
+        font-size: 14px;
+    }
+
+}

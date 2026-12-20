@@ -59,7 +59,6 @@ function deleteOrder(id) {
         });
 
         saveOrders();
-
         loadOrders();
 
         alert("Order deleted successfully!");
